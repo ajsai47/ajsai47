@@ -1,8 +1,35 @@
 <div align="center">
 
-# AJ Green
+<a href="https://github.com/thedotmack/claude-mem">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/claude-mem-logo-for-dark-mode.webp" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/claude-mem-logo-for-light-mode.webp" />
+    <img src="https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/claude-mem-logo-for-light-mode.webp" alt="Claude-Mem" width="340" />
+  </picture>
+</a>
 
-**Co-founder of [Claude-Mem](https://github.com/thedotmack/claude-mem)** — Local-first persistent memory for AI coding agents, editors & frameworks
+### AJ Green · Co-founder of [Claude-Mem](https://github.com/thedotmack/claude-mem)
+
+_Your coding agent forgets everything between sessions. Claude-Mem remembers for it._
+
+<p>
+  <a href="https://www.star-history.com/thedotmack/claude-mem">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank" />
+      <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank" />
+    </picture>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending" />
+      <img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://vercel.com/oss">
+    <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge-2026.svg" height="22" />
+  </a>
+</p>
 
 [![Claude-Mem Stars](https://img.shields.io/github/stars/thedotmack/claude-mem?style=for-the-badge&logo=github&label=Claude-Mem&color=6d28d9)](https://github.com/thedotmack/claude-mem)
 [![Claude-Mem Forks](https://img.shields.io/github/forks/thedotmack/claude-mem?style=for-the-badge&logo=github&color=334155)](https://github.com/thedotmack/claude-mem/network/members)
@@ -16,12 +43,43 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-AJ_Green-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aj-green-ai)
 <!-- STATS:END -->
 
+<p>
+  <a href="https://github.com/thedotmack/claude-mem"><strong>GitHub</strong></a> &nbsp;•&nbsp;
+  <a href="https://cmem.ai"><strong>Website</strong></a> &nbsp;•&nbsp;
+  <a href="https://docs.claude-mem.ai"><strong>Docs</strong></a> &nbsp;•&nbsp;
+  <a href="https://www.linkedin.com/in/aj-green-ai"><strong>LinkedIn</strong></a>
+</p>
+
 </div>
 
 ```bash
-# Get started with Claude-Mem (local-first, zero API key required for local recall)
+# Local-first (zero API key required for local recall)
 npx claude-mem install
+
+# Hosted Streamable-HTTP MCP (OAuth 2.1, zero local setup)
+https://cmem.ai/api/mcp
 ```
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="https://github.com/thedotmack/claude-mem">
+        <img src="https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cm-preview.gif" alt="Claude-Mem Preview" width="460" />
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.star-history.com/#thedotmack/claude-mem&Date">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&theme=dark&legend=top-left" />
+          <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&legend=top-left" />
+          <img alt="Claude-Mem Star History" src="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&legend=top-left" width="460" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
+
+<!-- BENCHMARKS:READY -->
 
 ### Notable Open-Source Projects Contributed To
 
