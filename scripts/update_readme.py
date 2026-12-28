@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auto-update ajsai47/ajsai47 profile README with live GitHub stats & repos.
+"""Auto-update ajsai47/ajsai47 profile README with live GitHub badges & stars.
 
 Uses only Python standard library so it runs in seconds on GitHub Actions
 with zero external package installs.
@@ -7,7 +7,6 @@ with zero external package installs.
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 import os
 import re
@@ -15,6 +14,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -95,26 +95,17 @@ def graphql(query: str, token: str, retries: int = 3) -> dict:
     raise RuntimeError(f"GraphQL request failed after {retries} attempts: {last_err}")
 
 
-def fetch_all_prs(token: str) -> tuple[int, list[dict]]:
+def fetch_all_prs(token: str) -> list[dict]:
     all_prs: list[dict] = []
     cursor: str | None = None
-    cmem_stars = 124_000
     while True:
         after = f', after: "{cursor}"' if cursor else ""
-        cmem_block = (
-            f'cmem: repository(owner: "{CLAUDE_MEM_OWNER}", name: "{CLAUDE_MEM_REPO}") {{ stargazerCount }}'
-            if cursor is None
-            else ""
-        )
         q = f"""
         {{
-          {cmem_block}
           user(login: "{USERNAME}") {{
             pullRequests(first: 100, states: [MERGED, OPEN], orderBy: {{field: CREATED_AT, direction: DESC}}{after}) {{
               pageInfo {{ hasNextPage endCursor }}
               nodes {{
-                number
-                state
                 repository {{
                   nameWithOwner
                   isPrivate
@@ -126,14 +117,12 @@ def fetch_all_prs(token: str) -> tuple[int, list[dict]]:
         }}
         """
         data = graphql(q, token)
-        if cursor is None and data.get("cmem"):
-            cmem_stars = int(data["cmem"]["stargazerCount"])
         pr_page = data["user"]["pullRequests"]
         all_prs.extend(pr_page["nodes"])
         if not pr_page["pageInfo"]["hasNextPage"]:
             break
         cursor = pr_page["pageInfo"]["endCursor"]
-    return cmem_stars, all_prs
+    return all_prs
 
 
 def format_stars(n: int) -> str:
@@ -165,22 +154,21 @@ def group_external_repos(prs: list[dict]) -> dict[str, dict]:
     return by_repo
 
 
-def build_stats_block(cmem_stars: int, by_repo: dict[str, dict]) -> str:
+def build_stats_badges(by_repo: dict[str, dict]) -> str:
     total_repos = len(by_repo)
     total_stars = sum(r["stars"] for r in by_repo.values())
     reach_str = f"{total_stars / 1_000_000:.2f}M+ ★" if total_stars >= 1_000_000 else f"{total_stars:,} ★"
-    cmem_k = f"{cmem_stars // 1_000}k+★"
+
+    contrib_val = urllib.parse.quote(f"{SNAPSHOT_2026_CONTRIBUTIONS:,}")
+    merged_val = urllib.parse.quote(f"{ALL_TIME_MERGED_PRS_FLOOR:,}+")
+    oss_val = urllib.parse.quote(f"{total_repos}+ Repos | {reach_str}")
 
     return "\n".join(
         [
-            "| 2026 Snapshot | All-Time Merged PRs | External Ecosystems | Combined Repo Reach |",
-            "| :---: | :---: | :---: | :---: |",
-            (
-                f"| **{SNAPSHOT_2026_CONTRIBUTIONS:,}** contributions | "
-                f"**{ALL_TIME_MERGED_PRS_FLOOR:,}+** merged *(78+ in [`claude-mem`](https://github.com/thedotmack/claude-mem), {cmem_k})* | "
-                f"**{total_repos}+ repos** | "
-                f"**{reach_str}** |"
-            ),
+            f"[![2026 Contributions](https://img.shields.io/badge/2026_Contributions-{contrib_val}-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/{USERNAME})",
+            f"[![Merged PRs](https://img.shields.io/badge/Merged_PRs-{merged_val}-8957e5?style=for-the-badge&logo=git&logoColor=white)](https://github.com/{CLAUDE_MEM_OWNER}/{CLAUDE_MEM_REPO}/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged)",
+            f"[![Open Source Reach](https://img.shields.io/badge/Open_Source-{oss_val}-d97706?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/{USERNAME})",
+            "[![LinkedIn](https://img.shields.io/badge/LinkedIn-AJ_Green-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aj-green-ai)",
         ]
     )
 
@@ -208,33 +196,6 @@ def build_featured_block(by_repo: dict[str, dict]) -> str:
     return "\n".join(lines)
 
 
-def build_all_repos_block(by_repo: dict[str, dict]) -> str:
-    ordered = sorted(by_repo.values(), key=lambda x: (-x["stars"], x["repo"].lower()))
-    total_repos = len(ordered)
-    total_stars = sum(x["stars"] for x in ordered)
-    reach_str = f"{total_stars / 1_000_000:.2f}M+" if total_stars >= 1_000_000 else f"{total_stars:,}"
-    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-
-    lines = [
-        "<details>",
-        f"<summary><strong>View all {total_repos} repositories contributed to ({reach_str} combined stars)</strong></summary>",
-        "",
-        "| # | Repository | Stars |",
-        "| :---: | :--- | :---: |",
-    ]
-    for idx, entry in enumerate(ordered, 1):
-        repo = entry["repo"]
-        lines.append(f"| {idx} | [`{repo}`](https://github.com/{repo}) | `{format_stars(entry['stars'])}` |")
-    lines.extend(
-        [
-            "",
-            f"_Auto-synced daily via GitHub Actions · Last updated {today} UTC._",
-            "</details>",
-        ]
-    )
-    return "\n".join(lines)
-
-
 def replace_section(content: str, marker: str, body: str) -> str:
     pattern = re.compile(
         rf"(<!-- {marker}:START -->).*?(<!-- {marker}:END -->)",
@@ -247,16 +208,15 @@ def replace_section(content: str, marker: str, body: str) -> str:
 
 def main() -> int:
     token = get_token()
-    cmem_stars, prs = fetch_all_prs(token)
+    prs = fetch_all_prs(token)
     by_repo = group_external_repos(prs)
 
     readme = README_PATH.read_text(encoding="utf-8")
-    readme = replace_section(readme, "STATS", build_stats_block(cmem_stars, by_repo))
+    readme = replace_section(readme, "STATS", build_stats_badges(by_repo))
     readme = replace_section(readme, "FEATURED", build_featured_block(by_repo))
-    readme = replace_section(readme, "ALL_REPOS", build_all_repos_block(by_repo))
     README_PATH.write_text(readme, encoding="utf-8")
 
-    print(f"Updated {README_PATH}: {len(by_repo)} external repos, claude-mem={cmem_stars:,}★")
+    print(f"Updated {README_PATH}: {len(by_repo)} external repos")
     return 0
 
 
