@@ -26,7 +26,6 @@ README_PATH = Path(__file__).resolve().parent.parent / "README.md"
 # Verified permanent 2026 baseline snapshot (includes private + public contributions
 # that GitHub's rolling 12-month graph gradually ages out starting in 2027).
 SNAPSHOT_2026_CONTRIBUTIONS = 157_879
-ALL_TIME_MERGED_PRS_FLOOR = 1_072
 
 # Flagship ecosystems highlighted above the fold (clean 3-column grid;
 # live star counts refresh automatically every day).
@@ -160,13 +159,11 @@ def build_stats_badges(by_repo: dict[str, dict]) -> str:
     reach_str = f"{total_stars / 1_000_000:.2f}M+ ★" if total_stars >= 1_000_000 else f"{total_stars:,} ★"
 
     contrib_val = urllib.parse.quote(f"{SNAPSHOT_2026_CONTRIBUTIONS:,}")
-    merged_val = urllib.parse.quote(f"{ALL_TIME_MERGED_PRS_FLOOR:,}+")
     oss_val = urllib.parse.quote(f"{total_repos}+ Repos | {reach_str}")
 
     return "\n".join(
         [
             f"[![2026 Contributions](https://img.shields.io/badge/2026_Contributions-{contrib_val}-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/{USERNAME})",
-            f"[![Merged PRs](https://img.shields.io/badge/Merged_PRs-{merged_val}-8957e5?style=for-the-badge&logo=git&logoColor=white)](https://github.com/{CLAUDE_MEM_OWNER}/{CLAUDE_MEM_REPO}/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged)",
             f"[![Open Source Reach](https://img.shields.io/badge/Open_Source-{oss_val}-d97706?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/{USERNAME})",
             "[![LinkedIn](https://img.shields.io/badge/LinkedIn-AJ_Green-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aj-green-ai)",
         ]

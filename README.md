@@ -12,7 +12,6 @@
 
 <!-- STATS:START -->
 [![2026 Contributions](https://img.shields.io/badge/2026_Contributions-157%2C879-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ajsai47)
-[![Merged PRs](https://img.shields.io/badge/Merged_PRs-1%2C072%2B-8957e5?style=for-the-badge&logo=git&logoColor=white)](https://github.com/thedotmack/claude-mem/pulls?q=is%3Apr+author%3Aajsai47+is%3Amerged)
 [![Open Source Reach](https://img.shields.io/badge/Open_Source-108%2B%20Repos%20%7C%202.71M%2B%20%E2%98%85-d97706?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/ajsai47)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-AJ_Green-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aj-green-ai)
 <!-- STATS:END -->
