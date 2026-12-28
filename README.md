@@ -13,22 +13,7 @@
 _Your coding agent forgets everything between sessions. Claude-Mem remembers for it._
 
 <p>
-  <a href="https://www.star-history.com/thedotmack/claude-mem">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank" />
-      <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank" />
-    </picture>
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending" />
-      <img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending" />
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://vercel.com/oss">
-    <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge-2026.svg" height="22" />
-  </a>
+  <a href="https://www.star-history.com/thedotmack/claude-mem"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank" /></picture></a>&nbsp;&nbsp;<a href="https://www.star-history.com/thedotmack/claude-mem"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending" /></picture></a>
 </p>
 
 [![Claude-Mem Stars](https://img.shields.io/github/stars/thedotmack/claude-mem?style=for-the-badge&logo=github&label=Claude-Mem&color=6d28d9)](https://github.com/thedotmack/claude-mem)
@@ -42,6 +27,12 @@ _Your coding agent forgets everything between sessions. Claude-Mem remembers for
 [![Open Source Reach](https://img.shields.io/badge/Open_Source-108%2B%20Repos%20%7C%202.71M%2B%20%E2%98%85-d97706?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/ajsai47)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-AJ_Green-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aj-green-ai)
 <!-- STATS:END -->
+
+<p>
+  <a href="https://vercel.com/oss">
+    <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge-2026.svg" height="24" />
+  </a>
+</p>
 
 <p>
   <a href="https://github.com/thedotmack/claude-mem"><strong>GitHub</strong></a> &nbsp;•&nbsp;
