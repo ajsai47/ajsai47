@@ -18,9 +18,7 @@ _Your coding agent forgets everything between sessions. Claude-Mem remembers for
 
 [![Claude-Mem Stars](https://img.shields.io/github/stars/thedotmack/claude-mem?style=for-the-badge&logo=github&label=Claude-Mem&color=6d28d9)](https://github.com/thedotmack/claude-mem)
 [![Claude-Mem Forks](https://img.shields.io/github/forks/thedotmack/claude-mem?style=for-the-badge&logo=github&color=334155)](https://github.com/thedotmack/claude-mem/network/members)
-[![npm version](https://img.shields.io/npm/v/claude-mem?style=for-the-badge&logo=npm&color=cb3837)](https://www.npmjs.com/package/claude-mem)
 [![License](https://img.shields.io/github/license/thedotmack/claude-mem?style=for-the-badge&color=2563eb)](https://github.com/thedotmack/claude-mem/blob/main/LICENSE)
-[![cmem.ai](https://img.shields.io/badge/cmem.ai-Cloud-0ea5e9?style=for-the-badge)](https://cmem.ai)
 
 <!-- STATS:START -->
 [![2026 Contributions](https://img.shields.io/badge/2026_Contributions-157%2C879-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ajsai47)
