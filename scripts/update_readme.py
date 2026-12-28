@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auto-update ajsai47/ajsai47 profile README with live GitHub PR & star stats.
+"""Auto-update ajsai47/ajsai47 profile README with live GitHub stats & repos.
 
 Uses only Python standard library so it runs in seconds on GitHub Actions
 with zero external package installs.
@@ -28,36 +28,36 @@ README_PATH = Path(__file__).resolve().parent.parent / "README.md"
 SNAPSHOT_2026_CONTRIBUTIONS = 157_879
 ALL_TIME_MERGED_PRS_FLOOR = 1_072
 
-# Flagship ecosystems highlighted above the fold (shown in curated order; live
-# stars, PR links, and Merged/Open status are refreshed automatically).
+# Flagship ecosystems highlighted above the fold (clean 3-column grid;
+# live star counts refresh automatically every day).
 FEATURED_ECOSYSTEMS: list[dict[str, object]] = [
-    {"label": "OpenClaw", "repos": ["openclaw/openclaw"], "summary": "Native memory plugin & skill"},
-    {"label": "Everything Claude Code", "repos": ["affaan-m/ECC"], "summary": "Claude-Mem plugin & skill integration"},
-    {"label": "NousResearch / Hermes Agent", "repos": ["NousResearch/hermes-agent"], "summary": "Persistent memory provider plugin"},
-    {"label": "OpenCode", "repos": ["anomalyco/opencode"], "summary": "Local MCP & persistent memory docs/config"},
-    {"label": "Firecrawl", "repos": ["firecrawl/firecrawl"], "summary": "Claude-Mem MCP integration"},
-    {"label": "Claw Code", "repos": ["ultraworkers/claw-code"], "summary": "Local stdio MCP integration"},
-    {"label": "llama.cpp", "repos": ["ggml-org/llama.cpp"], "summary": "Local memory integration guide & MCP setup"},
-    {"label": "HKUDS (DeepTutor & LightRAG)", "repos": ["HKUDS/DeepTutor", "HKUDS/LightRAG"], "summary": "Opt-in memory tool & RAG bridge"},
-    {"label": "ByteDance DeerFlow", "repos": ["bytedance/deer-flow"], "summary": "Persistent memory MCP integration"},
-    {"label": "Tencent WeKnora", "repos": ["Tencent/WeKnora"], "summary": "MCP memory integration"},
-    {"label": "CopilotKit", "repos": ["CopilotKit/CopilotKit"], "summary": "Claude-Mem integration"},
-    {"label": "Oh My Codex", "repos": ["Yeachan-Heo/oh-my-codex"], "summary": "Opt-in MCP registry integration"},
-    {"label": "Promptfoo", "repos": ["promptfoo/promptfoo"], "summary": "Agent memory eval integration"},
-    {"label": "Vercel AI SDK", "repos": ["vercel/ai"], "summary": "Persistent memory provider & docs"},
-    {"label": "NVIDIA (NemoClaw & Nemotron)", "repos": ["NVIDIA/NemoClaw", "NVIDIA-NeMo/Nemotron"], "summary": "Opt-in Claude-Mem MCP integration"},
-    {"label": "Pydantic AI", "repos": ["pydantic/pydantic-ai"], "summary": "Persistent memory integration"},
-    {"label": "AWS (Strands & AI-DLC)", "repos": ["strands-agents/harness-sdk", "awslabs/aidlc-workflows"], "summary": "Agent harness & workflow memory skill"},
-    {"label": "LangChain4j", "repos": ["langchain4j/langchain4j"], "summary": "MCP persistent memory integration"},
-    {"label": "DeepChat & MCPHub", "repos": ["ThinkInAIXYZ/deepchat", "samanhappy/mcphub"], "summary": "Built-in MCP server presets"},
-    {"label": "JetBrains ThinkRail", "repos": ["JetBrains/thinkrail"], "summary": "Opt-in Claude-Mem provider"},
-    {"label": "Raycast Extensions", "repos": ["raycast/extensions"], "summary": "Claude-Mem Raycast extension"},
-    {"label": "NanoMuse", "repos": ["nano-muse/nanoMuse"], "summary": "Opt-in memory integration"},
-    {"label": "Databricks Unity Catalog", "repos": ["unitycatalog/unitycatalog"], "summary": "MCP memory integration"},
-    {"label": "Alibaba ModelScope (ms-agent)", "repos": ["modelscope/ms-agent"], "summary": "Opt-in persistent memory tool"},
-    {"label": "TanStack AI", "repos": ["TanStack/ai"], "summary": "Official memory docs, Intent skill & CLI add-on"},
-    {"label": "Google ADK", "repos": ["google/adk-docs"], "summary": "ADK persistent memory docs & adapter"},
-    {"label": "Dify Official Marketplace", "repos": ["langgenius/dify-plugins"], "summary": "[Official Claude-Mem Plugin](https://marketplace.dify.ai/plugin/ajsai47/claude-mem) *(Dify ecosystem)*"},
+    {"label": "OpenClaw", "repos": ["openclaw/openclaw"]},
+    {"label": "Everything Claude Code", "repos": ["affaan-m/ECC"]},
+    {"label": "NousResearch / Hermes", "repos": ["NousResearch/hermes-agent"]},
+    {"label": "OpenCode", "repos": ["anomalyco/opencode"]},
+    {"label": "Firecrawl", "repos": ["firecrawl/firecrawl"]},
+    {"label": "Claw Code", "repos": ["ultraworkers/claw-code"]},
+    {"label": "llama.cpp", "repos": ["ggml-org/llama.cpp"]},
+    {"label": "HKUDS (DeepTutor & LightRAG)", "repos": ["HKUDS/DeepTutor", "HKUDS/LightRAG"]},
+    {"label": "ByteDance DeerFlow", "repos": ["bytedance/deer-flow"]},
+    {"label": "Tencent WeKnora", "repos": ["Tencent/WeKnora"]},
+    {"label": "CopilotKit", "repos": ["CopilotKit/CopilotKit"]},
+    {"label": "Oh My Codex", "repos": ["Yeachan-Heo/oh-my-codex"]},
+    {"label": "Promptfoo", "repos": ["promptfoo/promptfoo"]},
+    {"label": "Vercel AI SDK", "repos": ["vercel/ai"]},
+    {"label": "NVIDIA (NemoClaw & Nemotron)", "repos": ["NVIDIA/NemoClaw", "NVIDIA-NeMo/Nemotron"]},
+    {"label": "Pydantic AI", "repos": ["pydantic/pydantic-ai"]},
+    {"label": "AWS (Strands & AI-DLC)", "repos": ["strands-agents/harness-sdk", "awslabs/aidlc-workflows"]},
+    {"label": "LangChain4j", "repos": ["langchain4j/langchain4j"]},
+    {"label": "DeepChat & MCPHub", "repos": ["ThinkInAIXYZ/deepchat", "samanhappy/mcphub"]},
+    {"label": "JetBrains ThinkRail", "repos": ["JetBrains/thinkrail"]},
+    {"label": "Raycast Extensions", "repos": ["raycast/extensions"]},
+    {"label": "NanoMuse", "repos": ["nano-muse/nanoMuse"]},
+    {"label": "Databricks Unity Catalog", "repos": ["unitycatalog/unitycatalog"]},
+    {"label": "Alibaba ModelScope", "repos": ["modelscope/ms-agent"]},
+    {"label": "TanStack AI", "repos": ["TanStack/ai"]},
+    {"label": "Google ADK", "repos": ["google/adk-docs"]},
+    {"label": "Dify Marketplace", "repos": ["langgenius/dify-plugins"]},
 ]
 
 
@@ -114,8 +114,6 @@ def fetch_all_prs(token: str) -> tuple[int, list[dict]]:
               pageInfo {{ hasNextPage endCursor }}
               nodes {{
                 number
-                title
-                url
                 state
                 repository {{
                   nameWithOwner
@@ -141,8 +139,6 @@ def fetch_all_prs(token: str) -> tuple[int, list[dict]]:
 def format_stars(n: int) -> str:
     if n >= 1_000_000:
         return f"{n / 1_000_000:.2f}M★"
-    if n >= 10_000:
-        return f"{n / 1_000:.1f}k★"
     if n >= 1_000:
         return f"{n / 1_000:.1f}k★"
     return f"{n:,}★"
@@ -163,32 +159,14 @@ def group_external_repos(prs: list[dict]) -> dict[str, dict]:
             {
                 "repo": name,
                 "stars": int(repo_obj.get("stargazerCount") or 0),
-                "merged": [],
-                "open": [],
             },
         )
         entry["stars"] = max(entry["stars"], int(repo_obj.get("stargazerCount") or 0))
-        bucket = "merged" if p["state"] == "MERGED" else "open"
-        entry[bucket].append({"number": p["number"], "url": p["url"]})
-    # Sort PR numbers descending inside each bucket
-    for entry in by_repo.values():
-        entry["merged"].sort(key=lambda x: x["number"], reverse=True)
-        entry["open"].sort(key=lambda x: x["number"], reverse=True)
     return by_repo
-
-
-def status_badge(has_merged: bool, has_open: bool) -> str:
-    if has_merged and has_open:
-        return "🟣 **Merged** · 🟢 Open"
-    if has_merged:
-        return "🟣 **Merged**"
-    return "🟢 Open"
 
 
 def build_stats_block(cmem_stars: int, by_repo: dict[str, dict]) -> str:
     total_repos = len(by_repo)
-    merged_repos = sum(1 for r in by_repo.values() if r["merged"])
-    open_only_repos = sum(1 for r in by_repo.values() if not r["merged"] and r["open"])
     total_stars = sum(r["stars"] for r in by_repo.values())
     reach_str = f"{total_stars / 1_000_000:.2f}M+ ★" if total_stars >= 1_000_000 else f"{total_stars:,} ★"
     cmem_k = f"{cmem_stars // 1_000}k+★"
@@ -200,7 +178,7 @@ def build_stats_block(cmem_stars: int, by_repo: dict[str, dict]) -> str:
             (
                 f"| **{SNAPSHOT_2026_CONTRIBUTIONS:,}** contributions | "
                 f"**{ALL_TIME_MERGED_PRS_FLOOR:,}+** merged *(78+ in [`claude-mem`](https://github.com/thedotmack/claude-mem), {cmem_k})* | "
-                f"**{total_repos} repos** *({merged_repos} merged · {open_only_repos} open)* | "
+                f"**{total_repos}+ repos** | "
                 f"**{reach_str}** |"
             ),
         ]
@@ -208,32 +186,25 @@ def build_stats_block(cmem_stars: int, by_repo: dict[str, dict]) -> str:
 
 
 def build_featured_block(by_repo: dict[str, dict]) -> str:
-    lines = [
-        "| Ecosystem | Stars | Integration | PR(s) | Status |",
-        "| :--- | :---: | :--- | :--- | :--- |",
-    ]
+    cells: list[str] = []
     for item in FEATURED_ECOSYSTEMS:
         repos = [r for r in item["repos"] if r in by_repo]  # type: ignore[index]
         if not repos:
             continue
         combined_stars = sum(by_repo[r]["stars"] for r in repos)
-        has_merged = any(by_repo[r]["merged"] for r in repos)
-        has_open = any(by_repo[r]["open"] for r in repos)
-
-        pr_links: list[str] = []
-        for r in repos:
-            short = r.split("/", 1)[1]
-            entry = by_repo[r]
-            chosen = entry["merged"][:2] if entry["merged"] else entry["open"][:2]
-            for pr in chosen:
-                label = f"{short}#{pr['number']}" if len(repos) > 1 else f"#{pr['number']}"
-                pr_links.append(f"[`{label}`]({pr['url']})")
-
         primary_repo = repos[0]
-        eco_link = f"[**{item['label']}**](https://github.com/{primary_repo})"
-        lines.append(
-            f"| {eco_link} | `{format_stars(combined_stars)}` | {item['summary']} | {', '.join(pr_links)} | {status_badge(has_merged, has_open)} |"
-        )
+        cells.append(f"[**{item['label']}**](https://github.com/{primary_repo}) · `{format_stars(combined_stars)}`")
+
+    cols = 3
+    lines = [
+        "| | | |",
+        "| :--- | :--- | :--- |",
+    ]
+    for i in range(0, len(cells), cols):
+        row = cells[i : i + cols]
+        while len(row) < cols:
+            row.append("")
+        lines.append("| " + " | ".join(row) + " |")
     return "\n".join(lines)
 
 
@@ -246,19 +217,14 @@ def build_all_repos_block(by_repo: dict[str, dict]) -> str:
 
     lines = [
         "<details>",
-        f"<summary><strong>View all {total_repos} contributed open-source repositories ({reach_str} combined stars)</strong></summary>",
+        f"<summary><strong>View all {total_repos} repositories contributed to ({reach_str} combined stars)</strong></summary>",
         "",
-        "| # | Repository | Stars | PR(s) | Status |",
-        "| :---: | :--- | :---: | :--- | :--- |",
+        "| # | Repository | Stars |",
+        "| :---: | :--- | :---: |",
     ]
     for idx, entry in enumerate(ordered, 1):
         repo = entry["repo"]
-        prs = entry["merged"] + entry["open"]
-        pr_str = ", ".join(f"[`#{p['number']}`]({p['url']})" for p in prs[:3])
-        st = status_badge(bool(entry["merged"]), bool(entry["open"]))
-        lines.append(
-            f"| {idx} | [`{repo}`](https://github.com/{repo}) | `{format_stars(entry['stars'])}` | {pr_str} | {st} |"
-        )
+        lines.append(f"| {idx} | [`{repo}`](https://github.com/{repo}) | `{format_stars(entry['stars'])}` |")
     lines.extend(
         [
             "",
@@ -290,12 +256,7 @@ def main() -> int:
     readme = replace_section(readme, "ALL_REPOS", build_all_repos_block(by_repo))
     README_PATH.write_text(readme, encoding="utf-8")
 
-    merged_repos = sum(1 for r in by_repo.values() if r["merged"])
-    print(
-        f"Updated {README_PATH}: {len(by_repo)} external repos "
-        f"({merged_repos} merged, {len(by_repo) - merged_repos} open), "
-        f"claude-mem={cmem_stars:,}★"
-    )
+    print(f"Updated {README_PATH}: {len(by_repo)} external repos, claude-mem={cmem_stars:,}★")
     return 0
 
 
