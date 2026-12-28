@@ -43,14 +43,6 @@ _Your coding agent forgets everything between sessions. Claude-Mem remembers for
 
 </div>
 
-```bash
-# Local-first (zero API key required for local recall)
-npx claude-mem install
-
-# Hosted Streamable-HTTP MCP (OAuth 2.1, zero local setup)
-https://cmem.ai/api/mcp
-```
-
 <p align="center">
   <a href="https://www.star-history.com/#thedotmack/claude-mem&Date">
     <picture>
