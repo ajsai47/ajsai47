@@ -10,7 +10,7 @@
 
 ### AJ Green · Co-founder of [Claude-Mem](https://github.com/thedotmack/claude-mem)
 
-_Your coding agent forgets everything between sessions. Claude-Mem remembers for it._
+_Universal memory for every AI._
 
 <p>
   <a href="https://www.star-history.com/thedotmack/claude-mem"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=rank" /></picture></a>&nbsp;&nbsp;<a href="https://www.star-history.com/thedotmack/claude-mem"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=thedotmack/claude-mem&type=trending" /></picture></a>
