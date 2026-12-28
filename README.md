@@ -60,24 +60,15 @@ npx claude-mem install
 https://cmem.ai/api/mcp
 ```
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <a href="https://github.com/thedotmack/claude-mem">
-        <img src="https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cm-preview.gif" alt="Claude-Mem Preview" width="460" />
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://www.star-history.com/#thedotmack/claude-mem&Date">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&theme=dark&legend=top-left" />
-          <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&legend=top-left" />
-          <img alt="Claude-Mem Star History" src="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&legend=top-left" width="460" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://www.star-history.com/#thedotmack/claude-mem&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&theme=dark&legend=top-left" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&legend=top-left" />
+      <img alt="Claude-Mem Star History" src="https://api.star-history.com/image?repos=thedotmack/claude-mem&type=date&legend=top-left" width="640" />
+    </picture>
+  </a>
+</p>
 
 <!-- BENCHMARKS:READY -->
 
