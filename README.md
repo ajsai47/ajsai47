@@ -58,13 +58,13 @@ _Universal memory for AI._
 <!-- FEATURED:START -->
 | | | |
 | :--- | :--- | :--- |
-| [**OpenClaw**](https://github.com/openclaw/openclaw) · `397.0k★` | [**Everything Claude Code**](https://github.com/affaan-m/ECC) · `331.0k★` | [**NousResearch / Hermes**](https://github.com/NousResearch/hermes-agent) · `277.0k★` |
-| [**OpenCode**](https://github.com/anomalyco/opencode) · `237.3k★` | [**Firecrawl**](https://github.com/firecrawl/firecrawl) · `225.0k★` | [**Claw Code**](https://github.com/ultraworkers/claw-code) · `194.0k★` |
-| [**llama.cpp**](https://github.com/ggml-org/llama.cpp) · `141.1k★` | [**DeepTutor & LightRAG**](https://github.com/HKUDS/DeepTutor) · `111.0k★` | [**ByteDance DeerFlow**](https://github.com/bytedance/deer-flow) · `87.1k★` |
-| [**Tencent WeKnora**](https://github.com/Tencent/WeKnora) · `40.2k★` | [**CopilotKit**](https://github.com/CopilotKit/CopilotKit) · `39.4k★` | [**Oh My Codex**](https://github.com/Yeachan-Heo/oh-my-codex) · `34.0k★` |
+| [**OpenClaw**](https://github.com/openclaw/openclaw) · `397.0k★` | [**Everything Claude Code**](https://github.com/affaan-m/ECC) · `331.7k★` | [**NousResearch / Hermes**](https://github.com/NousResearch/hermes-agent) · `277.4k★` |
+| [**OpenCode**](https://github.com/anomalyco/opencode) · `237.6k★` | [**Firecrawl**](https://github.com/firecrawl/firecrawl) · `225.5k★` | [**Claw Code**](https://github.com/ultraworkers/claw-code) · `194.0k★` |
+| [**llama.cpp**](https://github.com/ggml-org/llama.cpp) · `141.2k★` | [**DeepTutor & LightRAG**](https://github.com/HKUDS/DeepTutor) · `111.2k★` | [**ByteDance DeerFlow**](https://github.com/bytedance/deer-flow) · `87.5k★` |
+| [**Tencent WeKnora**](https://github.com/Tencent/WeKnora) · `40.2k★` | [**CopilotKit**](https://github.com/CopilotKit/CopilotKit) · `39.5k★` | [**Oh My Codex**](https://github.com/Yeachan-Heo/oh-my-codex) · `34.0k★` |
 | [**Promptfoo**](https://github.com/promptfoo/promptfoo) · `29.0k★` | [**Vercel AI SDK**](https://github.com/vercel/ai) · `28.8k★` | [**NVIDIA NemoClaw**](https://github.com/NVIDIA/NemoClaw) · `26.2k★` |
 | [**Pydantic AI**](https://github.com/pydantic/pydantic-ai) · `22.0k★` | [**AWS Strands & AI-DLC**](https://github.com/strands-agents/harness-sdk) · `17.2k★` | [**LangChain4j**](https://github.com/langchain4j/langchain4j) · `13.6k★` |
-| [**Raycast**](https://github.com/raycast/extensions) · `7.9k★` | [**DeepChat & MCPHub**](https://github.com/ThinkInAIXYZ/deepchat) · `9.4k★` | [**JetBrains ThinkRail**](https://github.com/JetBrains/thinkrail) · `8.6k★` |
-| [**NanoMuse**](https://github.com/nano-muse/nanoMuse) · `5.1k★` | [**Databricks Unity Catalog**](https://github.com/unitycatalog/unitycatalog) · `4.5k★` | [**Alibaba ModelScope**](https://github.com/modelscope/ms-agent) · `4.5k★` |
-| [**TanStack AI**](https://github.com/TanStack/ai) · `3.5k★` | [**Google ADK**](https://github.com/google/adk-docs) · `1.6k★` | [**Dify Marketplace**](https://github.com/langgenius/dify-plugins) · `574★` |
+| [**Raycast**](https://github.com/raycast/extensions) · `7.9k★` | [**DeepChat & MCPHub**](https://github.com/ThinkInAIXYZ/deepchat) · `9.4k★` | [**NanoMuse**](https://github.com/nano-muse/nanoMuse) · `5.1k★` |
+| [**Databricks Unity Catalog**](https://github.com/unitycatalog/unitycatalog) · `4.5k★` | [**Alibaba ModelScope**](https://github.com/modelscope/ms-agent) · `4.5k★` | [**TanStack AI**](https://github.com/TanStack/ai) · `3.5k★` |
+| [**Google ADK**](https://github.com/google/adk-docs) · `1.6k★` | [**Dify Marketplace**](https://github.com/langgenius/dify-plugins) · `575★` |  |
 <!-- FEATURED:END -->
