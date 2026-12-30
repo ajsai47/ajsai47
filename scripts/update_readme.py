@@ -23,9 +23,12 @@ CLAUDE_MEM_OWNER = "thedotmack"
 CLAUDE_MEM_REPO = "claude-mem"
 README_PATH = Path(__file__).resolve().parent.parent / "README.md"
 
-# Verified permanent 2026 baseline snapshot (includes private + public contributions
-# that GitHub's rolling 12-month graph gradually ages out starting in 2027).
-SNAPSHOT_2026_CONTRIBUTIONS = 157_879
+# Verified all-time baseline snapshot (Dec 29, 2026: 157,164 private + 928 public = 158,092).
+# GitHub Actions' default GITHUB_TOKEN only exposes public contributions, so we preserve the
+# verified private baseline and automatically add all live public contributions on top (and if
+# a token with private-contribution visibility is provided, the exact live total wins).
+BASELINE_PRIVATE_CONTRIBUTIONS = 157_164
+FLOOR_TOTAL_CONTRIBUTIONS = 158_092
 
 # Flagship ecosystems highlighted above the fold (clean 3-column grid;
 # live star counts refresh automatically every day).
@@ -153,17 +156,49 @@ def group_external_repos(prs: list[dict]) -> dict[str, dict]:
     return by_repo
 
 
-def build_stats_badges(by_repo: dict[str, dict]) -> str:
+def fetch_total_contributions(token: str) -> int:
+    try:
+        years_data = graphql(
+            f'{{ user(login: "{USERNAME}") {{ contributionsCollection {{ contributionYears }} }} }}',
+            token,
+        )
+        years = years_data["user"]["contributionsCollection"]["contributionYears"] or []
+        public_total = 0
+        private_total = 0
+        for year in years:
+            q = f"""
+            {{
+              user(login: "{USERNAME}") {{
+                contributionsCollection(from: "{year}-01-01T00:00:00Z", to: "{year}-12-31T23:59:59Z") {{
+                  restrictedContributionsCount
+                  contributionCalendar {{ totalContributions }}
+                }}
+              }}
+            }}
+            """
+            cc = graphql(q, token)["user"]["contributionsCollection"]
+            cal = int(cc["contributionCalendar"]["totalContributions"] or 0)
+            priv = int(cc["restrictedContributionsCount"] or 0)
+            private_total += priv
+            public_total += max(0, cal - priv)
+        combined = max(BASELINE_PRIVATE_CONTRIBUTIONS, private_total) + public_total
+        return max(FLOOR_TOTAL_CONTRIBUTIONS, combined)
+    except Exception as exc:
+        print(f"Warning: contribution fetch fell back to floor ({exc})", file=sys.stderr)
+        return FLOOR_TOTAL_CONTRIBUTIONS
+
+
+def build_stats_badges(by_repo: dict[str, dict], total_contributions: int) -> str:
     total_repos = len(by_repo)
     total_stars = sum(r["stars"] for r in by_repo.values())
     reach_str = f"{total_stars / 1_000_000:.2f}M+ ★" if total_stars >= 1_000_000 else f"{total_stars:,} ★"
 
-    contrib_val = urllib.parse.quote(f"{SNAPSHOT_2026_CONTRIBUTIONS:,}")
+    contrib_val = urllib.parse.quote(f"{total_contributions:,}+")
     oss_val = urllib.parse.quote(f"{total_repos}+ Repos | {reach_str}")
 
     return "\n".join(
         [
-            f"[![2026 Contributions](https://img.shields.io/badge/2026_Contributions-{contrib_val}-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/{USERNAME})",
+            f"[![Total Contributions](https://img.shields.io/badge/Total_Contributions-{contrib_val}-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/{USERNAME})",
             f"[![Open Source Reach](https://img.shields.io/badge/Open_Source-{oss_val}-d97706?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/{USERNAME})",
             "[![LinkedIn](https://img.shields.io/badge/LinkedIn-AJ_Green-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aj-green-ai)",
         ]
@@ -207,13 +242,14 @@ def main() -> int:
     token = get_token()
     prs = fetch_all_prs(token)
     by_repo = group_external_repos(prs)
+    total_contributions = fetch_total_contributions(token)
 
     readme = README_PATH.read_text(encoding="utf-8")
-    readme = replace_section(readme, "STATS", build_stats_badges(by_repo))
+    readme = replace_section(readme, "STATS", build_stats_badges(by_repo, total_contributions))
     readme = replace_section(readme, "FEATURED", build_featured_block(by_repo))
     README_PATH.write_text(readme, encoding="utf-8")
 
-    print(f"Updated {README_PATH}: {len(by_repo)} external repos")
+    print(f"Updated {README_PATH}: {len(by_repo)} external repos, {total_contributions:,}+ contributions")
     return 0
 
 
