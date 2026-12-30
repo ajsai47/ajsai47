@@ -238,11 +238,18 @@ def replace_section(content: str, marker: str, body: str) -> str:
     return pattern.sub(rf"\1\n{body}\n\2", content, count=1)
 
 
+def get_stats_token(fallback: str) -> str:
+    """Return optional read:user token used exclusively for total contribution counts."""
+    stats_token = (os.environ.get("PROFILE_STATS_TOKEN") or "").strip()
+    return stats_token or fallback
+
+
 def main() -> int:
     token = get_token()
+    stats_token = get_stats_token(token)
     prs = fetch_all_prs(token)
     by_repo = group_external_repos(prs)
-    total_contributions = fetch_total_contributions(token)
+    total_contributions = fetch_total_contributions(stats_token)
 
     readme = README_PATH.read_text(encoding="utf-8")
     readme = replace_section(readme, "STATS", build_stats_badges(by_repo, total_contributions))
