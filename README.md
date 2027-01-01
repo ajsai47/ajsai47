@@ -21,8 +21,8 @@ _Universal memory for AI._
 [![License](https://img.shields.io/github/license/thedotmack/claude-mem?style=for-the-badge&color=2563eb)](https://github.com/thedotmack/claude-mem/blob/main/LICENSE)
 
 <!-- STATS:START -->
-[![Total Contributions](https://img.shields.io/badge/Total_Contributions-158%2C235%2B-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ajsai47)
-[![Open Source Reach](https://img.shields.io/badge/Open_Source-104%2B%20Repos%20%7C%202.70M%2B%20%E2%98%85-d97706?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/ajsai47)
+[![Total Contributions](https://img.shields.io/badge/Total_Contributions-158%2C391%2B-16a34a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ajsai47)
+[![Open Source Reach](https://img.shields.io/badge/Open_Source-107%2B%20Repos%20%7C%202.71M%2B%20%E2%98%85-d97706?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/ajsai47)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-AJ_Green-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aj-green-ai)
 <!-- STATS:END -->
 
@@ -58,10 +58,10 @@ _Universal memory for AI._
 <!-- FEATURED:START -->
 | | | |
 | :--- | :--- | :--- |
-| [**OpenClaw**](https://github.com/openclaw/openclaw) · `397.2k★` | [**Everything Claude Code**](https://github.com/affaan-m/ECC) · `332.7k★` | [**NousResearch / Hermes**](https://github.com/NousResearch/hermes-agent) · `278.6k★` |
-| [**OpenCode**](https://github.com/anomalyco/opencode) · `238.3k★` | [**Firecrawl**](https://github.com/firecrawl/firecrawl) · `227.3k★` | [**Claw Code**](https://github.com/ultraworkers/claw-code) · `194.0k★` |
-| [**llama.cpp**](https://github.com/ggml-org/llama.cpp) · `141.4k★` | [**DeepTutor & LightRAG**](https://github.com/HKUDS/DeepTutor) · `111.6k★` | [**ByteDance DeerFlow**](https://github.com/bytedance/deer-flow) · `88.2k★` |
-| [**Tencent WeKnora**](https://github.com/Tencent/WeKnora) · `40.4k★` | [**CopilotKit**](https://github.com/CopilotKit/CopilotKit) · `39.5k★` | [**Oh My Codex**](https://github.com/Yeachan-Heo/oh-my-codex) · `34.0k★` |
+| [**OpenClaw**](https://github.com/openclaw/openclaw) · `397.2k★` | [**Everything Claude Code**](https://github.com/affaan-m/ECC) · `333.0k★` | [**NousResearch / Hermes**](https://github.com/NousResearch/hermes-agent) · `278.7k★` |
+| [**OpenCode**](https://github.com/anomalyco/opencode) · `238.6k★` | [**Firecrawl**](https://github.com/firecrawl/firecrawl) · `228.0k★` | [**Claw Code**](https://github.com/ultraworkers/claw-code) · `194.0k★` |
+| [**llama.cpp**](https://github.com/ggml-org/llama.cpp) · `141.5k★` | [**DeepTutor & LightRAG**](https://github.com/HKUDS/DeepTutor) · `111.7k★` | [**ByteDance DeerFlow**](https://github.com/bytedance/deer-flow) · `88.5k★` |
+| [**Tencent WeKnora**](https://github.com/Tencent/WeKnora) · `40.7k★` | [**CopilotKit**](https://github.com/CopilotKit/CopilotKit) · `39.5k★` | [**Oh My Codex**](https://github.com/Yeachan-Heo/oh-my-codex) · `34.0k★` |
 | [**Promptfoo**](https://github.com/promptfoo/promptfoo) · `29.1k★` | [**Vercel AI SDK**](https://github.com/vercel/ai) · `28.8k★` | [**NVIDIA NemoClaw**](https://github.com/NVIDIA/NemoClaw) · `26.3k★` |
 | [**Pydantic AI**](https://github.com/pydantic/pydantic-ai) · `22.0k★` | [**AWS Strands & AI-DLC**](https://github.com/strands-agents/harness-sdk) · `17.3k★` | [**LangChain4j**](https://github.com/langchain4j/langchain4j) · `13.6k★` |
 | [**Raycast**](https://github.com/raycast/extensions) · `7.9k★` | [**DeepChat & MCPHub**](https://github.com/ThinkInAIXYZ/deepchat) · `9.5k★` | [**NanoMuse**](https://github.com/nano-muse/nanoMuse) · `5.2k★` |
